@@ -6,6 +6,7 @@ export const shop = {
 	phone: '864-653-4719',
 	phoneHref: 'tel:+18646534719',
 	email: 'pressleyauto@bellsouth.net',
+	facebook: 'https://www.facebook.com/profile.php?id=100057056996475',
 	street: '1015 Old Stone Church Rd',
 	city: 'Clemson',
 	state: 'SC',
@@ -45,9 +46,9 @@ export const services = [
 ];
 
 export const reviews = {
-	lead: 'I was considering buying a new car, but decided, on my friend’s recommendation, to take old Brocktoon (that was the car’s name) to Danny Pressley.',
+	lead: 'Hands down, BEST place I have taken my car to in the Upstate.',
 	others: [
-		'Hands down, BEST place I have taken my car to in the Upstate.',
+		'I was considering buying a new car, but decided, on my friend’s recommendation, to take old Brocktoon (that was the car’s name) to Danny Pressley.',
 		'I have been taking various vehicles to Pressley’s for at least 15 years and Susan has always been informative.',
 	],
 };
