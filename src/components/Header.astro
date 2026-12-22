@@ -1,0 +1,26 @@
+---
+import { shop } from '../data/shop';
+
+const links = [
+	['Services', '#services'],
+	['Our crew', '#crew'],
+	['Hours and location', '#visit'],
+];
+---
+
+<header class="bg-shop sticky top-0 z-40">
+	<div class="wrap flex min-h-16 items-center justify-between gap-4">
+		<a href="#main" class="pt-1 whitespace-nowrap text-lg leading-tight font-extrabold tracking-tight sm:text-xl">{shop.name}</a>
+		<div class="flex items-center gap-8">
+			<nav aria-label="Main" class="hidden gap-7 pt-1 whitespace-nowrap lg:flex">
+				{links.map(([label, href]) => (
+					<a href={href} class="hover:text-tiger-light py-2 font-semibold transition-colors">{label}</a>
+				))}
+			</nav>
+			<a href={shop.phoneHref} class="btn bg-tiger text-shop hover:bg-tiger-light" style="min-height:2.75rem" aria-label={`Call ${shop.phone}`}>
+				<span class="sm:hidden">Call us</span>
+				<span class="hidden sm:inline">{shop.phone}</span>
+			</a>
+		</div>
+	</div>
+</header>

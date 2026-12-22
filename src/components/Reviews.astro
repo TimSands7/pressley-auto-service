@@ -1,0 +1,17 @@
+---
+import { reviews } from '../data/shop';
+---
+
+<section aria-labelledby="reviews-title" class="section bg-tiger text-shop">
+	<div class="wrap">
+		<h2 id="reviews-title" class="mb-8 text-xl sm:text-2xl">What our customers say</h2>
+		<blockquote class="max-w-[62rem] text-[clamp(1.75rem,1.1rem+2.6vw,3.25rem)] leading-[1.15] font-extrabold tracking-tight">
+			“{reviews.lead}”
+		</blockquote>
+		<div class="mt-12 grid gap-8 md:grid-cols-2 md:gap-16">
+			{reviews.others.map((quote) => (
+				<blockquote class="text-xl leading-snug font-semibold sm:text-2xl">“{quote}”</blockquote>
+			))}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,43 @@
+---
+import { week } from '../data/shop';
+---
+
+<today-hours data-week={JSON.stringify(week)}>Open Monday to Thursday, 8:00 AM to 5:30 PM</today-hours>
+
+<script>
+	import { clock, type Day } from '../data/shop';
+
+	// Without JavaScript the regular hours stay in place. With it, say what applies right now in Clemson.
+	class TodayHours extends HTMLElement {
+		connectedCallback() {
+			const week: Day[] = JSON.parse(this.dataset.week!);
+			const parts = new Intl.DateTimeFormat('en-US', {
+				timeZone: 'America/New_York',
+				weekday: 'long',
+				hour: '2-digit',
+				minute: '2-digit',
+				hourCycle: 'h23',
+			}).formatToParts(new Date());
+			const get = (type: string) => parts.find((p) => p.type === type)!.value;
+			const today = week.findIndex((d) => d.name === get('weekday'));
+			const now = `${get('hour')}:${get('minute')}`;
+			const { open, close } = week[today];
+
+			if (open && close && now >= open && now < close) {
+				this.textContent = `Open today until ${clock(close)}`;
+			} else if (open && now < open) {
+				this.textContent = `Opens today at ${clock(open)}`;
+			} else {
+				for (let i = 1; i <= 7; i++) {
+					const next = week[(today + i) % 7];
+					if (next.open) {
+						this.textContent = `Closed right now. Opens ${i === 1 ? 'tomorrow' : next.name} at ${clock(next.open)}`;
+						break;
+					}
+				}
+			}
+			document.querySelector(`[data-day="${week[today].name}"]`)?.setAttribute('data-today', '');
+		}
+	}
+	customElements.define('today-hours', TodayHours);
+</script>

@@ -1,0 +1,10 @@
+---
+import { shop } from '../data/shop';
+---
+
+<footer class="border-line border-t">
+	<div class="wrap text-dust flex flex-wrap justify-between gap-x-8 gap-y-2 py-8">
+		<p>© {new Date().getFullYear()} {shop.legalName}</p>
+		<p>{shop.street}, {shop.city}, {shop.state} {shop.zip}</p>
+	</div>
+</footer>
