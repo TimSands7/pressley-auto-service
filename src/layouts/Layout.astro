@@ -23,6 +23,7 @@ const schema = {
 	legalName: shop.legalName,
 	telephone: '+1-' + shop.phone,
 	email: shop.email,
+	sameAs: [shop.facebook],
 	...(canonical && { url: canonical.href }),
 	...(share && { image: share.href }),
 	address: {
