@@ -1,0 +1,40 @@
+---
+import { clock, shop, week } from '../data/shop';
+
+const mondayFirst = [...week.slice(1), week[0]];
+---
+
+<section id="visit" class="section">
+	<div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+		<div>
+			<h2>Come by or give us a call</h2>
+			<a href={shop.phoneHref} class="text-tiger-light mt-8 inline-block text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-none font-extrabold tracking-tight hover:underline">
+				{shop.phone}
+			</a>
+			<p class="mt-4">
+				<a href={`mailto:${shop.email}`} class="text-lg underline underline-offset-4 hover:no-underline">{shop.email}</a>
+			</p>
+			<address class="mt-8 text-xl leading-snug not-italic">
+				{shop.street}<br />
+				{shop.city}, {shop.state} {shop.zip}
+			</address>
+			<p class="text-dust mt-2">{shop.landmark}</p>
+			<a href={shop.directions} class="btn border-block hover:bg-bay mt-6 border-2">Get directions</a>
+		</div>
+		<div>
+			<h3 class="text-2xl font-bold">Hours</h3>
+			<table class="mt-4 w-full text-lg">
+				<tbody>
+					{mondayFirst.map(({ name, open, close }) => (
+						<tr data-day={name} class="border-line data-today:text-tiger-light border-b last:border-0 data-today:font-bold">
+							<th scope="row" class="py-2.5 pr-4 text-left font-[inherit]">{name}</th>
+							<td class:list={['py-2.5 text-right tabular-nums', !open && 'opacity-75']}>
+								{open && close ? `${clock(open)} – ${clock(close)}` : 'Closed'}
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>

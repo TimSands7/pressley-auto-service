@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import danny from '../assets/danny.png';
+import { shop, week } from '../data/shop';
+
+interface Props {
+	title: string;
+	description: string;
+}
+const { title, description } = Astro.props;
+
+// Link previews need absolute URLs, so these appear once `site` is set in astro.config.mjs.
+const share = Astro.site
+	? new URL((await getImage({ src: danny, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, Astro.site)
+	: null;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@type': 'AutoRepair',
+	name: shop.name,
+	legalName: shop.legalName,
+	telephone: '+1-' + shop.phone,
+	email: shop.email,
+	...(canonical && { url: canonical.href }),
+	...(share && { image: share.href }),
+	address: {
+		'@type': 'PostalAddress',
+		streetAddress: shop.street,
+		addressLocality: shop.city,
+		addressRegion: shop.state,
+		postalCode: shop.zip,
+		addressCountry: 'US',
+	},
+	openingHoursSpecification: week
+		.filter((d) => d.open)
+		.map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: d.name, opens: d.open, closes: d.close })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#141d1f" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonical && <link rel="canonical" href={canonical} />}
+		{canonical && <meta property="og:url" content={canonical} />}
+		{share && <meta property="og:image" content={share} />}
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+	</head>
+	<body>
+		<a href="#main" class="btn bg-tiger text-shop fixed top-2 left-2 z-50 -translate-y-20 focus:translate-y-0">Skip to content</a>
+		<slot />
+	</body>
+</html>

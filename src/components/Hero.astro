@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import danny from '../assets/danny.png';
+import tools from '../assets/pexels-aedrian-10497629.jpg';
+import { shop } from '../data/shop';
+import TodayHours from './TodayHours.astro';
+---
+
+<section class="relative isolate overflow-hidden">
+	<Image
+		src={tools}
+		alt=""
+		widths={[800, 1400, 2000]}
+		quality={55}
+		sizes="100vw"
+		loading="eager"
+		class="absolute inset-0 -z-20 size-full object-cover object-[50%_20%]"
+	/>
+	<div class="from-shop via-shop/90 to-shop/75 lg:to-shop/35 absolute inset-0 -z-10 bg-linear-to-t lg:bg-linear-to-r"></div>
+
+	<div class="wrap grid items-center gap-10 py-10 lg:min-h-[min(46rem,calc(100svh-4rem))] lg:grid-cols-2 lg:gap-16 lg:py-14">
+		<div class="lg:order-1">
+			<h1 class="text-[clamp(2.5rem,1.6rem+3.9vw,4.5rem)]">Car trouble?<br />Come see Danny.</h1>
+			<p class="mt-6 max-w-[34rem] text-lg sm:text-xl">
+				From brakes and batteries to full repairs, we look after Clemson’s cars from our shop on Old Stone Church Road,
+				right next to Clemson Auto Parts.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href={shop.phoneHref} class="btn bg-tiger text-shop hover:bg-tiger-light">Call {shop.phone}</a>
+				<a href={shop.directions} class="btn border-block bg-shop/60 hover:bg-bay border-2">Get directions</a>
+			</div>
+			<p class="mt-6 font-semibold"><TodayHours /></p>
+		</div>
+		<figure class="lg:order-2">
+			<Image
+				src={danny}
+				alt="Danny holding a baby in an orange shirt as they both look down into an open engine bay at the shop"
+				widths={[480, 800, 1100, 1469]}
+				sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 92vw"
+				loading="eager"
+				fetchpriority="high"
+				class="aspect-[5/4] w-full rounded-lg object-cover object-[50%_62%] lg:aspect-square"
+			/>
+			<figcaption class="mt-3">Danny Pressley, owner, with a very junior technician.</figcaption>
+		</figure>
+	</div>
+</section>
